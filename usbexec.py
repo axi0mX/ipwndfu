@@ -112,13 +112,13 @@ class PwnedUSBDevice():
 
   def execute(self, response_length, *args):
     cmd = str()
-    for i in range(len(args)):
-      if isinstance(args[i], (int, long)):
-        cmd += struct.pack('<%s' % self.cmd_arg_type(), args[i])
-      elif isinstance(args[i], basestring) and i == len(args) - 1:
-        cmd += args[i]
+    for i, arg in enumerate(args):
+      if isinstance(arg, (int, long)):
+        cmd += struct.pack('<%s' % self.cmd_arg_type(), arg)
+      elif isinstance(arg, basestring) and i == len(args) - 1:
+        cmd += arg
       else:
-        print 'ERROR: usbexec.execute: invalid argument at position %s' % i
+        print('ERROR: usbexec.execute: invalid argument at position %s' % i)
         sys.exit(1)
       if i == 0 and self.platform.arch != 'arm64':
         cmd += '\0' * 4
